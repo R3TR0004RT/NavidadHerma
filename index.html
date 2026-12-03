@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConstruAraya & Servicios de Construcción</title>
+    <!-- Traemos tipos de letra -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- LIBRERÍA DE ANIMACIONES (AOS) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #f59e0b; /* Amarillo construcción */
+            --primary-dark: #d97706;
+            --dark: #1e293b; /* Gris muy oscuro / azulado */
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita bordes blancos al animar */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR Y LOGO BANNER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .logo {
+            position: relative;
+            height: 90px;
+            width: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden; 
+        }
+
+        .logo img {
+            position: absolute;
+            height: 170px;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            mix-blend-mode: multiply;
+            transition: transform 0.3s;
+        }
+
+        .logo img:hover {
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav a {
+            font-weight: 600;
+            color: var(--dark);
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.8)), url('https://images.unsplash.com/photo-1541888946425-d0fbb18fcd97?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 1rem;
+            margin-top: 90px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+
+        /* SECTIONS GENERAL */
+        section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 25%;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            height: 250px;
+        }
+
+        .project-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(30, 41, 59, 0.9));
+            color: #fff;
+            padding: 1.5rem;
+        }
+
+        .project-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .project-info p {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* CONTACT */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .info-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 30px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        #btnWhatsApp {
+            display: none; 
+            background-color: #25d366; 
+            color: #fff;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        #btnWhatsApp:hover {
+            background-color: #1ebe5d;
+            color: #fff;
+        }
+
+        .helper-text {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: -5px;
+        }
+
+        /* BOTÓN FLOTANTE WHATSAPP */
+        .whatsapp-flotante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 2000;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .whatsapp-flotante:hover {
+            transform: scale(1.1);
+            background-color: #1ebe5d;
+            color: #fff;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            color: #94a3b8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            header {
+                height: 80px;
+            }
+            .logo {
+                height: 80px;
+                width: 200px;
+            }
+            .logo img {
+                height: 120px;
+            }
+            .hero {
+                margin-top: 80px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+            section {
+                padding: 4rem 5%;
+            }
+            .whatsapp-flotante {
+                width: 50px;
+                height: 50px;
+                font-size: 30px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN Y LOGO -->
+    <header>
+        <a href="#inicio" class="logo">
+            <img src="https://i.postimg.cc/wMWTjSMx/logo.jpg" alt="ConstruAraya Logo Oficial">
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto" class="btn">Cotizar Gratis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN INICIO -->
+    <section id="inicio" class="hero" data-aos="fade-in" data-aos-duration="1500">
+        <div class="hero-content" data-aos="zoom-in" data-aos-delay="300">
+            <h1>Construimos tus sueños con <span>calidad y solidez</span></h1>
+            <p>Especialistas en construcción de obra gris, remodelaciones integrales y diseño arquitectónico para hogares y negocios.</p>
+            <a href="#contacto" class="btn">Solicita un Presupuesto</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SERVICIOS -->
+    <section id="servicios">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Nuestros Servicios</h2>
+            <p>Soluciones integrales y profesionales adaptadas a cada etapa de tu obra</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-house-chimney"></i>
+                <h3>Construcción Residencial</h3>
+                <p>Levantamos tu casa desde los cimientos hasta los acabados finales, garantizando seguridad y durabilidad.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-hammer"></i>
+                <h3>Remodelaciones</h3>
+                <p>Transformamos espacios antiguos, cocinas, baños o ampliaciones completas con acabados modernos.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-trowel-bricks"></i>
+                <h3>Obra Gris y Estructuras</h3>
+                <p>Especialistas en cimentaciones, muros de contención, columnas, losas y estructuras de concreto.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-ruler-combined"></i>
+                <h3>Diseño y Planos</h3>
+                <p>Te asesoramos técnicamente desde la planeación y estimación de materiales hasta la ejecución exacta.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-person-swimming"></i>
+                <h3>Construcción de Piscinas</h3>
+                <p>Diseño y construcción de piscinas a medida, áreas recreativas y jacuzzis con acabados de primera.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-snowflake"></i>
+                <h3>Aires Acondicionados</h3>
+                <p>Instalación, mantenimiento y reparación de equipos de aire acondicionado y sistemas de climatización.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Servicios Eléctricos</h3>
+                <p>Instalaciones eléctricas seguras, cableado estructurado, iluminación y tableros para hogares y comercios.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-warehouse"></i>
+                <h3>Portones Eléctricos</h3>
+                <p>Fabricación, automatización e instalación de portones eléctricos y sistemas de acceso seguro.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-faucet-drip"></i>
+                <h3>Fontanería Integral</h3>
+                <p>Instalación de redes de agua potable, drenajes, reparación de fugas, grifería y losa sanitaria.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PROYECTOS -->
+    <section id="proyectos" style="background-color: #fff;">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Proyectos Recientes</h2>
+            <p>Una muestra de nuestro compromiso y trabajo en el campo</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-item" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Casa Residencial">
+                <div class="project-info">
+                    <h4>Residencia Los Pinos</h4>
+                    <p>Construcción desde Cero</p>
+                </div>
+            </div>
+            <div class="project-item" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Remodelación Moderna">
+                <div class="project-info">
+                    <h4>Remodelación Integral</h4>
+                    <p>Diseño y Acabados</p>
+                </div>
+            </div>
+            <div class="project-item" data-aos="zoom-in" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Estructura Comercial">
+                <div class="project-info">
+                    <h4>Local Comercial Central</h4>
+                    <p>Obra Gris y Estructura</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Hablemos de tu Proyecto</h2>
+            <p>Contáctanos hoy mismo y recibe una cotización personalizada</p>
+        </div>
+        <div class="contact-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="info-column">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <p>¿Tienes un proyecto en mente? Llámanos o escríbenos directamente para agendar una visita técnica.</p>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+506 7269-3054</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>arayamarvin48@gmail.com</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Costa Rica</span>
+                </div>
+            </div>
+            <div class="contact-form">
+                <div class="form-group">
+                    <label for="nombre">Tu Nombre</label>
+                    <input type="text" id="nombre" placeholder="Ej. Juan Pérez" oninput="actualizarEnlace()">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono / WhatsApp</label>
+                    <input type="tel" id="telefono" placeholder="Ej. 7000-0000" oninput="actualizarEnlace()">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Detalles del Proyecto</label>
+                    <textarea id="mensaje" rows="4" placeholder="Cuéntanos qué necesitas construir o remodelar..." oninput="actualizarEnlace()"></textarea>
+                </div>
+                <p class="helper-text">💡 Completa los campos para habilitar el botón de envío directo.</p>
+                
+                <a id="btnWhatsApp" href="#" target="_blank" class="btn">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar Mensaje por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 ConstruAraya. Todos los derechos reservados. Diseñado para profesionales de la construcción.</p>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/50672693054?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20ConstruAraya" class="whatsapp-flotante" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS (AOS Y WHATSAPP FORM) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar las animaciones
+        AOS.init({
+            duration: 800, // Duración de la animación en milisegundos
+            once: true,    // La animación solo ocurre la primera vez que bajas
+            offset: 100    // Empieza a animar 100px antes de llegar al elemento
+        });
+
+        // Script del formulario de contacto
+        function actualizarEnlace() {
+            const numeroWhatsApp = "50672693054";
+            const nombre = document.getElementById('nombre').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const mensaje = document.getElementById('mensaje').value.trim();
+            const btn = document.getElementById('btnWhatsApp');
+
+            if (nombre !== "" && telefono !== "" && mensaje !== "") {
+                const texto = `Hola, mi nombre es *${nombre}*.\nMi teléfono es: *${telefono}*.\n\n*Detalles del proyecto:* \n${mensaje}`;
+                const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
+                
+                btn.href = url;
+                btn.style.display = "inline-block";
+            } else {
+                btn.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
